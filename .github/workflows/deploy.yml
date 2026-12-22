@@ -7,47 +7,25 @@ on:
       - main
 
 jobs:
-  build-and-deploy:
+  build:
+    name: React Build and Test
     runs-on: ubuntu-latest
 
-    permissions:
-      contents: read
-
-    env:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-
     steps:
-      # Step 1: Checkout code
-      - name: Checkout Repository
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      # Step 2: Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      # Step 3: Install dependencies
       - name: Install Dependencies
         run: npm ci
 
-      # Step 4: Run ESLint
-      - name: Run Lint
+      - name: Run ESLint
         run: npm run lint
 
-      # Step 5: Install Vercel CLI
-      - name: Install Vercel CLI
-        run: npm install --global vercel@latest
-
-      # Step 6: Pull Vercel configuration
-      - name: Pull Vercel Environment
-        run: vercel pull --yes --environment=production
-
-      # Step 7: Build React application
-      - name: Build React Project
-        run: vercel build --prod
-
-      # Step 8: Deploy to Vercel
-      - name: Deploy to Production
-        run: vercel deploy --prebuilt --prod
+      - name: Build React App
+        run: npm run build
