@@ -1,4 +1,3 @@
-import React from "react";
 
 const Btn = ({ fun, color, children }) => {
   function func() {
