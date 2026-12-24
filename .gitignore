@@ -50,3 +50,6 @@ packages/react-devtools-shell/dist
 packages/react-devtools-cdt-mcp/dist
 .vercel
 .env*
+
+.vercel
+.env*
