@@ -1,14 +1,23 @@
-# Stage 1: Build the React app
-FROM node:20-alpine AS build
+
+# Stage 1: Build React Application
+FROM node:22-alpine AS build
+
 WORKDIR /app
+
 COPY package*.json ./
-RUN npm install
+
+RUN npm ci
+
 COPY . .
+
+RUN npm run lint
 RUN npm run build
 
-# Stage 2: Serve with Nginx
+# Stage 2: Nginx Server
 FROM nginx:alpine
-# Note: Change /app/dist to /app/build if using Create React App instead of Vite
+
 COPY --from=build /app/dist /usr/share/nginx/html
+
 EXPOSE 80
+
 CMD ["nginx", "-g", "daemon off;"]
